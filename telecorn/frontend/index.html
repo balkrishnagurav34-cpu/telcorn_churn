@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f8bff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 12a8 8 0 0 1 16 0'/%3E%3Cpath d='M8 12a4 4 0 0 1 8 0'/%3E%3Cpath d='M12 13v7'/%3E%3C/svg%3E">
+  <title>TelecomIQ | Customer Churn Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fx.css">
+  <link rel="stylesheet" href="themes.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <canvas id="scene3d" aria-hidden="true"></canvas>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+
+  <!-- ============ HOME ============ -->
+  <div id="homePage" class="home-page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 13v7"/></svg></span>TelecomIQ</a>
+        <nav class="top-links" aria-label="Primary">
+          <a href="#platform">Platform</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="/docs" target="_blank" rel="noopener">API</a>
+        </nav>
+        <button class="btn btn-sm btn-light" data-launch>Open dashboard <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="platform">
+        <div class="hero-copy">
+          <a class="pill" href="#capabilities"><i class="dot"></i> ML-powered churn scoring <svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+          <h1>See the signal.<br><span>Stop the churn.</span></h1>
+          <p class="hero-text">One platform to understand your customer base, spot at-risk accounts early, and act before they leave. Built on your data and your trained model.</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" id="launchBtn" data-launch>Launch dashboard <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="btn btn-ghost" href="/docs" target="_blank" rel="noopener">Explore the API</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>360°</dt><dd>Customer view</dd></div>
+            <div><dt>Real-time</dt><dd>Risk scoring</dd></div>
+            <div><dt>Explainable</dt><dd>Top churn drivers</dd></div>
+          </dl>
+        </div>
+        <div class="hero-art">
+          <div class="float-card float-top"><span class="fc-ic"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></span><div><small>Retention signal</small><b>Customer insights</b></div></div>
+          <div class="float-card float-bottom"><i class="live"></i><div><small>Analytics engine</small><b>Ready to explore</b></div></div>
+          <div class="legend3d"><i></i>Retained<i></i>Churned</div>
+        </div>
+      </section>
+
+      <section class="kpi-strip" aria-label="Customer counts">
+        <article class="kpi"><small>Total customers</small><strong id="hTotal">…</strong></article>
+        <article class="kpi kpi-rose"><small>Churned customers</small><strong id="hChurned">…</strong></article>
+        <article class="kpi kpi-green"><small>Retained customers</small><strong id="hRetained">…</strong></article>
+        <article class="kpi"><small>Top retention plan</small><strong id="hTopPlan">…</strong></article>
+      </section>
+
+      <section class="features" id="capabilities">
+        <article>
+          <span class="f-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <h3>Understand</h3><p>Explore customer segments, plans and churn trends across every city and payment channel.</p>
+        </article>
+        <article>
+          <span class="f-ic"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.5" y="6" width="3.5" height="12" rx="1"/><rect x="16" y="9" width="3.5" height="9" rx="1"/></svg></span>
+          <h3>Visualize</h3><p>Turn complex customer data into clear, readable charts your whole team can act on.</p>
+        </article>
+        <article>
+          <span class="f-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+          <h3>Predict</h3><p>Score any customer with your trained model and see exactly what is driving their risk.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-foot"><span>© TelecomIQ</span><span>Customer Churn Intelligence</span></footer>
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <div id="dashboardPage" class="dashboard-page hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" id="homeBtn"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 13v7"/></svg></span>TelecomIQ</a>
+      <small class="side-label">Workspace</small>
+      <button class="nav-link active" data-view="overview"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+      <button class="nav-link" data-view="customers"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Customer insights</button>
+      <button class="nav-link" data-view="prediction"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Churn prediction</button>
+      <a class="side-link" href="/docs" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>API reference</a>
+      <div class="profile"><b>TA</b><div>Telecom Analyst<small>Project workspace</small></div></div>
+    </aside>
+
+    <section class="dashboard-content">
+      <header class="page-header">
+        <div>
+          <div class="eyebrow" id="pageCrumb">Analytics / Overview</div>
+          <h2 id="pageTitle">Customer overview</h2>
+          <p id="pageDesc">Monitor customer health and discover churn patterns.</p>
+        </div>
+        <span class="sample-tag" id="dataTag"><i></i>Connecting…</span>
+      </header>
+
+      <section id="overviewView" class="view">
+        <div class="metric-grid">
+          <article class="metric"><div class="m-top"><small>Total customers</small><span class="m-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span></div><strong id="mTotal">…</strong><label>Customer records in dataset</label></article>
+          <article class="metric m-rose"><div class="m-top"><small>Churned customers</small><span class="m-ic"><svg viewBox="0 0 24 24"><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/></svg></span></div><strong id="mChurned">…</strong><label class="pink" id="mChurnedPct"></label><div class="bar"><i id="barChurn"></i></div></article>
+          <article class="metric m-green"><div class="m-top"><small>Retained customers</small><span class="m-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></div><strong id="mRetained">…</strong><label class="green" id="mRetainedPct"></label><div class="bar"><i id="barRetain"></i></div></article>
+          <article class="metric"><div class="m-top"><small>Top retention plan</small><span class="m-ic"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span></div><strong id="mTopPlan">…</strong><label class="green" id="mTopPlanPct"></label></article>
+        </div>
+        <div class="chart-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Churn distribution</h3><p>Retained vs churned customers</p></div><small>Overview</small></div><div class="chart-box doughnut"><canvas id="churnChart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Plan retention rate</h3><p>Retention by subscription plan</p></div><small>By plan</small></div><div class="chart-box"><canvas id="planChart"></canvas></div></article>
+          <article class="panel wide"><div class="panel-heading"><div><h3>Churn by city</h3><p>Churned customers per city</p></div><small>By location</small></div><div class="chart-box city-chart"><canvas id="cityChart"></canvas></div></article>
+        </div>
+        <div class="notice" id="apiNotice"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Live data:</b> figures are computed by the FastAPI backend from your CSV dataset.</span></div>
+      </section>
+
+      <section id="customersView" class="view hidden">
+        <div class="insight-grid">
+          <article class="panel"><small>01 / Payment</small><h3>Payment method</h3><p id="insPayment">Loading…</p></article>
+          <article class="panel"><small>02 / Subscription</small><h3>Plan retention</h3><p id="insPlan">Loading…</p></article>
+          <article class="panel"><small>03 / Support</small><h3>Customer support</h3><p id="insSupport">Loading…</p></article>
+        </div>
+        <article class="panel table-panel"><h3>Plan performance</h3><div class="table-wrap"><table><thead><tr><th>Plan</th><th>Total customers</th><th>Retained</th><th>Retention rate</th><th>Rank</th></tr></thead><tbody id="planTableBody"></tbody></table></div></article>
+      </section>
+
+      <section id="predictionView" class="view hidden">
+        <div class="prediction-layout">
+          <form id="predictionForm" class="panel form-panel">
+            <h3>Customer profile</h3><p>Enter the customer information below.</p>
+            <div class="form-grid">
+              <label>Age<input id="age" type="number" min="18" max="100" value="30" required></label>
+              <label>City<select id="city"><option>Pune</option><option>Mumbai</option><option>Aurangabad</option><option>Thane</option><option>Satara</option><option>Nagpur</option><option>Nashik</option><option>Kolhapur</option></select></label>
+              <label>Plan<select id="plan"><option>Basic</option><option>Standard</option><option>Premium</option></select></label>
+              <label>Monthly bill (₹)<input id="bill" type="number" min="0" max="100000" value="999" required></label>
+              <label>Tenure (months)<input id="tenure" type="number" min="0" max="600" value="6" required></label>
+              <label>Complaints<input id="complaints" type="number" min="0" max="100" value="2" required></label>
+              <label>Payment mode<select id="payment"><option>UPI</option><option>Cash</option><option>Credit Card</option><option>Debit Card</option><option>Net Banking</option></select></label>
+              <label>Support calls<input id="calls" type="number" min="0" max="100" value="3" required></label>
+              <label>Internet usage (GB)<input id="usage" type="number" min="0" max="100000" value="120" required></label>
+              <label>Gender<select id="gender"><option>Male</option><option>Female</option></select></label>
+            </div>
+            <button class="btn btn-primary submit-btn" type="submit">Predict churn <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <aside class="panel prediction-result" id="predictionResult">
+            <div class="result-icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></div>
+            <small>Prediction</small><h3>Awaiting customer data</h3><p>Submit the form to score this customer with the trained model.</p>
+          </aside>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="scene3d.js"></script>
+  <script src="script.js"></script>
+  <script src="fx.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>
